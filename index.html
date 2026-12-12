@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#fff,#1f2327);--sky:light-dark(#e3f1fb,#1d2a35);--grey:light-dark(#f1f3f5,#262b30);--panel:light-dark(#fff,#2a2f35);
+:root{color-scheme:light;
+  --bg:#fff;--sky:light-dark(#e3f1fb,#1d2a35);--grey:light-dark(#f1f3f5,#262b30);--panel:light-dark(#fff,#2a2f35);
   --ink:light-dark(#1d2127,#eef1f4);--mute:light-dark(#66717c,#aab3bc);--line:light-dark(#d5dade,#3b4249);
   --g:light-dark(#5d6873,#8a949e);--acc:light-dark(#0a55c8,#4f9cf2);--acc-ink:light-dark(#0a55c8,#8cc0f7);--s1:light-dark(#bfe0f7,#3d5d77)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -143,7 +143,7 @@ form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);
 #esito{display:none;padding:14px;border-radius:6px;background:var(--bg);font-size:15px}
 #esito a{color:var(--acc-ink);font-weight:500}
 
-footer{background:var(--grey);color:var(--mute);font-size:14px}
+footer{background:var(--bg);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track i{transition:none}}
 </style>
