@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-up processi PMI</title>
+<meta name="claude:search" content="Sito vetrina per un servizio di consulenza che offre check-up di due settimane sui processi delle piccole e medie imprese: incasso delle fatture, acquisti e scorte, presenze e personale. Mostra le tre offerte con prezzi fissi, un calcolatore della cassa liberata riducendo i giorni di incasso, il metodo di lavoro e un modulo di contatto. Stile pulito alluminio, nero e arancione.">
+<meta name="description" content="Check-up di due settimane a prezzo fisso per PMI: incasso delle fatture, acquisti e scorte, presenze e nuovo personale. Risultati misurati in euro e in ore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#eceef1);
+  --mute:light-dark(#55595f,#a3a8ae);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc-ink:light-dark(#c73c00,#ff7a3d);
+  --dark:light-dark(#111214,#0b0c0d);--on-dark:#eceef1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.2vw,52px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--acc);color:#111;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:18px;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:3px;background:var(--acc);transform-origin:0 50%;transform:translate(0,-50%) rotate(-40deg)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;white-space:nowrap;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+nav a.btn{color:#111;padding:0 16px;min-height:42px;margin-left:6px}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:24px;font-weight:600}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* instrument */
+.inst{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px);box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(0,0,0,.35)}
+.inst .read{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:22px}
+.inst .read b{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--acc-ink)}
+.inst .read span{color:var(--mute)}
+.row{margin:16px 0}
+.row>div:first-child{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.row>div:first-child strong{color:var(--ink);font-weight:600}
+.track{display:flex;height:34px;border-radius:5px;overflow:hidden;background:var(--bg)}
+.track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;white-space:nowrap;overflow:hidden;transition:width .4s}
+.s1{background:#9aa0a7;color:#111}.s2{background:var(--ink);color:var(--panel)}.s3{background:var(--acc);color:#111}
+.ticks{position:relative;height:22px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:10px}
+.ticks span{position:absolute;top:4px;transform:translateX(-50%)}
+.ticks span::before{content:"";position:absolute;left:50%;top:-9px;height:6px;border-left:1px solid var(--line)}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:14px}
+.key em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.key em::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--c)}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:520px){.ctrl{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;padding:10px 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
+textarea{min-height:120px;resize:vertical}
+
+/* offers */
+.dark{background:var(--dark);color:var(--on-dark)}
+.dark .lead,.dark .small{color:#a3a8ae}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+@media(max-width:1000px){.offers{grid-template-columns:minmax(0,1fr)}}
+.offer{background:#1d1f22;border-radius:12px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column}
+.offer .tag{font-size:14px;color:#ff7a3d;margin-bottom:10px}
+.offer h3{font-size:24px}
+.offer h4{font-size:15px;margin:20px 0 6px;font-weight:600}
+.offer p,.offer li{color:#c4c8cd;font-size:15.5px}
+.offer ul{margin:0;padding-left:18px}
+.offer li{margin:4px 0}
+.offer .price{margin-top:auto;padding-top:22px;border-top:1px solid #33363b;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.offer .price b{font-size:34px;font-weight:600;color:#fff}
+.offer .price span{color:#a3a8ae;font-size:14px}
+.offer .price s{color:#7d8288}
+.offer .next{font-size:14px;color:#a3a8ae;margin:10px 0 0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:3px solid var(--ink)}
+.steps div{padding:18px 18px 0 0;position:relative}
+.steps div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.steps div:last-child::before{background:var(--acc);border-color:var(--acc)}
+.steps small{display:block;font-size:14px;color:var(--acc-ink);font-weight:600;margin:8px 0 4px}
+.steps p{font-size:15.5px;color:var(--mute)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* principles */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:16px 0;border-bottom:1px solid var(--line)}
+.list li b{display:block;font-weight:600;margin-bottom:2px}
+.list li span{color:var(--mute)}
+
+/* compare */
+.white{background:var(--panel)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:28px;font-size:15.5px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td:first-child{font-weight:600}
+tr.pick td:first-child{color:var(--acc-ink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}}
+
+/* pilot */
+.pilot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.pilot{grid-template-columns:minmax(0,1fr)}}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bars i{display:block;height:28px;border-radius:4px;background:var(--ink);position:relative}
+.bars i::after{content:attr(data-v);position:absolute;left:100%;top:50%;transform:translateY(-50%);padding-left:8px;white-space:nowrap;font-style:normal;color:var(--ink)}
+.bars i.p{background:var(--acc)}
+.bars .lbl{color:var(--mute)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px;background:var(--panel);padding:clamp(18px,3vw,30px);border-radius:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+#esito{display:none;padding:14px;border-radius:6px;background:var(--bg);font-size:15px}
+#esito a{color:var(--acc-ink);font-weight:600}
+
+footer{background:var(--dark);color:#a3a8ae;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Check-up Processi</a>
+    <nav aria-label="Sezioni">
+      <a href="#offerte">Offerte</a>
+      <a href="#metodo">Come lavoro</a>
+      <a href="#confronto">Da dove partire</a>
+      <a href="#pilota">Clienti pilota</a>
+      <a class="btn" href="#contatti">Contattami</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Due settimane per sapere dove la tua impresa perde soldi e ore</h1>
+      <p class="lead">Check-up a prezzo fisso su tre processi che ogni PMI ha: incasso delle fatture, acquisti e scorte, presenze e nuovo personale. Misuro il punto di partenza, trovo le tre cause principali e alla consegna una modifica è già avviata.</p>
+      <div class="cta">
+        <a class="btn" href="#contatti">Parliamo della tua impresa</a>
+        <a class="btn ghost" href="#offerte">Vedi le offerte</a>
+      </div>
+      <div class="facts">
+        <div><b>10 giorni</b><span>di lavoro, con date fissate</span></div>
+        <div><b>da 1.500 €</b><span>prezzo fisso, niente ore extra</span></div>
+        <div><b>3–6 ore</b><span>del tuo tempo in tutto</span></div>
+      </div>
+    </div>
+
+    <div class="inst" aria-labelledby="calc-t">
+      <div class="read">
+        <b id="out">41.096 €</b>
+        <span id="calc-t">di cassa liberata accorciando l'incasso di <strong id="outd">5</strong> giorni</span>
+      </div>
+      <div class="row">
+        <div><span>Oggi</span><strong id="tot0">80 giorni dalla consegna all'incasso</strong></div>
+        <div class="track" id="t0"></div>
+      </div>
+      <div class="row">
+        <div><span>Dopo il piano</span><strong id="tot1">75 giorni</strong></div>
+        <div class="track" id="t1"></div>
+      </div>
+      <div class="ticks" id="ticks"></div>
+      <div class="key">
+        <em style="--c:#9aa0a7">Consegna → fattura</em>
+        <em style="--c:var(--ink)">Termini di pagamento</em>
+        <em style="--c:var(--acc)">Ritardo del cliente</em>
+      </div>
+      <div class="ctrl">
+        <div>
+          <label for="fat">Fatturato annuo</label>
+          <select id="fat">
+            <option value="1000000">1 milione di euro</option>
+            <option value="2000000">2 milioni di euro</option>
+            <option value="3000000" selected>3 milioni di euro</option>
+            <option value="5000000">5 milioni di euro</option>
+            <option value="8000000">8 milioni di euro</option>
+            <option value="12000000">12 milioni di euro</option>
+          </select>
+        </div>
+        <div>
+          <label for="gg">Giorni di incasso guadagnati: <strong id="ggv">5</strong></label>
+          <input id="gg" type="range" min="1" max="19" value="5">
+        </div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Esempio di calcolo: cassa liberata = fatturato annuo × giorni guadagnati ÷ 365. I tempi delle barre sono illustrativi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="offerte">
+  <div class="wrap">
+    <h2>Tre check-up, stesso schema</h2>
+    <p class="lead">Due settimane, prezzo fisso, un risultato misurato in euro o in ore e una modifica già avviata alla consegna.</p>
+    <div class="offers" id="offers"></div>
+    <p class="small" style="margin-top:20px">Prezzi IVA esclusa. Il prezzo pilota vale per i primi clienti: vedi <a href="#pilota">come funziona</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="metodo">
+  <div class="wrap">
+    <h2>Come lavoro in due settimane</h2>
+    <p class="lead">Poche ore del tuo tempo, dati che hai già in Excel, un risultato che si può misurare prima e dopo.</p>
+    <div class="steps">
+      <div><small>Giorni 1–2</small><h3>Interviste</h3><p>Parlo con te e con chi fa il lavoro ogni giorno: amministrazione, acquisti, commerciale, capi reparto.</p></div>
+      <div><small>Giorni 3–5</small><h3>Dati e mappa</h3><p>Analizzo fatture, acquisti o presenze degli ultimi mesi e disegno il processo con i tempi di ogni passaggio.</p></div>
+      <div><small>Giorni 6–8</small><h3>Cause e piano</h3><p>Individuo le tre cause principali e scrivo un piano a 90 giorni con priorità e responsabili.</p></div>
+      <div><small>Giorni 9–10</small><h3>Consegna e prima modifica</h3><p>Ti presento i risultati e avviamo insieme una prima modifica concreta, già in funzione.</p></div>
+    </div>
+    <div class="grid2" style="margin-top:56px">
+      <div>
+        <h3>Cosa ottieni sempre</h3>
+        <ul class="list">
+          <li><b>Una misura di partenza</b><span>Giorni, euro, ore o errori, calcolati sui tuoi dati e non stimati a occhio.</span></li>
+          <li><b>Un documento che resta a te</b><span>Mappa del processo, strumenti in Excel e piano a 90 giorni, utilizzabili anche senza di me.</span></li>
+          <li><b>Una modifica già avviata</b><span>Non solo un rapporto: alla consegna qualcosa è già cambiato.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cosa non faccio</h3>
+        <ul class="list">
+          <li><b>Nessun software da comprare</b><span>Si parte da quello che usi oggi. Se uno strumento nuovo serve, lo indico nel piano.</span></li>
+          <li><b>Nessun contratto lungo</b><span>Il check-up finisce in due settimane. L'affiancamento successivo è una scelta tua.</span></li>
+          <li><b>Riservatezza scritta</b><span>Accordo di riservatezza firmato prima di iniziare, sempre per i dati del personale.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="confronto">
+  <div class="wrap">
+    <h2>Da dove partire: di solito dall'incasso</h2>
+    <p class="lead">Il risultato si misura in euro di cassa e il titolare lo vede subito. Se l'incasso funziona già, si passa al processo che oggi pesa di più.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Processo</th><th>Come si misura il valore</th><th>Dati necessari</th><th>Quando sceglierlo</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td>Dall'ordine all'incasso</td><td>Giorni di incasso e cassa liberata in euro</td><td>Elenco fatture in Excel</td><td>Vendi ad altre imprese e la cassa è una preoccupazione costante</td></tr>
+          <tr><td>Acquisti e scorte</td><td>Valore delle scorte ferme e ordini urgenti al mese</td><td>Acquisti e inventario</td><td>Hai un magazzino e ordini quando qualcosa finisce</td></tr>
+          <tr><td>Presenze, ferie e inserimento</td><td>Ore di amministrazione e rettifiche sulle buste paga</td><td>Presenze e ferie di tre mesi, anche anonimizzate</td><td>Ferie e cartellini passano da Excel e messaggi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pilota">
+  <div class="wrap pilot">
+    <div>
+      <h2>Metà prezzo per i primi tre clienti</h2>
+      <p class="lead">Sto avviando questo servizio. Le prime due o tre imprese pagano circa la metà, in cambio di due cose.</p>
+      <ul class="list">
+        <li><b>Dati misurabili prima e dopo</b><span>Ci accordiamo all'inizio su cosa misurare e lo rimisuriamo dopo 90 giorni.</span></li>
+        <li><b>Il permesso di citare il caso</b><span>Anche in forma anonima: settore, dimensione e risultato ottenuto.</span></li>
+      </ul>
+    </div>
+    <div class="inst">
+      <h3 style="margin-bottom:14px">Prezzo pieno e prezzo pilota</h3>
+      <div class="bars" id="bars"></div>
+      <div class="key" style="margin-top:18px">
+        <em style="--c:var(--ink)">Prezzo pieno</em>
+        <em style="--c:var(--acc)">Prezzo pilota</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="contatti">
+  <div class="wrap contact">
+    <div>
+      <h2>Raccontami in due righe dove si incaglia il lavoro</h2>
+      <p class="lead">Ti rispondo entro due giorni lavorativi per fissare una chiamata di 30 minuti, gratuita e senza impegno. Capiamo insieme se un check-up ha senso per la tua impresa.</p>
+      <p class="small">Scrivi a <a id="mail-text" href="#">info@esempio.it</a></p>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <div><label for="nome">Nome e cognome</label><input id="nome" autocomplete="name" required></div>
+        <div><label for="azienda">Impresa</label><input id="azienda" autocomplete="organization"></div>
+      </div>
+      <div class="two">
+        <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div><label for="addetti">Addetti</label>
+          <select id="addetti"><option>Meno di 10</option><option selected>10–50</option><option>51–80</option><option>Più di 80</option></select></div>
+      </div>
+      <div><label for="tema">Processo che ti interessa</label>
+        <select id="tema"><option>Dall'ordine all'incasso</option><option>Acquisti e scorte</option><option>Presenze, ferie e inserimento</option><option>Non lo so ancora</option></select></div>
+      <div><label for="msg">Messaggio</label><textarea id="msg" placeholder="Per esempio: fatturiamo bene ma incassiamo tardi."></textarea></div>
+      <button class="btn" type="submit">Prepara l'email</button>
+      <div id="esito" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>Check-up Processi · consulenza sui processi per PMI</span>
+    <span>P. IVA da inserire · <a href="#top">Torna su</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const EMAIL = 'info@esempio.it'; // sostituisci con il tuo indirizzo
+
+  const offers = [
+    {tag:'Offerta 1', t:"Dall'ordine all'incasso",
+     chi:'PMI da 10 a 50 addetti che vendono ad altre imprese e fatturano bene ma incassano tardi.',
+     prob:'Fatture emesse giorni dopo la consegna, errori che bloccano il pagamento, solleciti fatti quando ci si ricorda. Non sai quanto incasserai nei prossimi 30 giorni.',
+     fare:['Interviste a titolare, amministrazione e commerciale','Mappa del processo dall\'ordine al pagamento, con i tempi di ogni passaggio','Analisi delle ultime 30–50 fatture: giorni tra consegna, fattura e incasso, errori e contestazioni','Le tre cause principali del ritardo'],
+     dare:['Mappa del processo con colli di bottiglia e responsabili','Cruscotto in Excel: giorni medi di incasso, scaduto per cliente, tempi per fase','Piano a 90 giorni con le priorità','Una modifica avviata, come la fattura il giorno della consegna o un calendario di solleciti con testi pronti'],
+     mis:'Giorni di incasso, cassa liberata in euro, ore di lavoro amministrativo.',
+     serve:'Elenco fatture degli ultimi 12 mesi in Excel, 3 ore con il titolare, 2 con l\'amministrazione.',
+     p:1800, pp:900, next:'Affiancamento di 90 giorni per applicare il piano: 600–900 € al mese.'},
+    {tag:'Offerta 2', t:'Acquisti e scorte',
+     chi:'PMI di produzione, commercio o servizi con magazzino, da 10 a 50 addetti, che ordinano a occhio o quando qualcosa finisce.',
+     prob:'Merce ferma che immobilizza denaro, articoli che mancano nel momento sbagliato, ordini urgenti pagati di più, fornitori mai confrontati.',
+     fare:['Acquisti degli ultimi 12 mesi per fornitore e per articolo','Mappa dalla richiesta all\'ordine, al ricevimento, alla fattura','Scorte ferme da più di 6 mesi e articoli spesso in rottura','Interviste a chi ordina, a chi riceve e all\'amministrazione'],
+     dare:['Classificazione di articoli e fornitori per peso sulla spesa','Elenco delle scorte ferme con il loro valore','Regole di riordino per i 20 articoli più importanti','Modulo d\'ordine standard e piano a 90 giorni','Una modifica avviata, come un secondo preventivo sui tre fornitori principali'],
+     mis:'Valore delle scorte ferme, ordini urgenti al mese, consegne in ritardo.',
+     serve:'Acquisti e inventario in Excel, 3 ore con chi gestisce acquisti e magazzino, 1 con l\'amministrazione.',
+     p:2200, pp:1100, next:'Riordino e trattativa con i fornitori per 90 giorni: 700–1.000 € al mese.'},
+    {tag:'Offerta 3', t:'Presenze, ferie e nuovo personale',
+     chi:'PMI da 10 a 80 addetti senza un ufficio del personale, dove ferie e cartellini passano da Excel e messaggi.',
+     prob:'Ore perse ogni mese a raccogliere le presenze, errori che tornano come rettifiche sulle buste paga, nuovi assunti che aspettano giorni per postazione, accessi e formazione.',
+     fare:['Mappa di due processi: ferie e permessi fino al consulente del lavoro, assunzione fino al primo mese','Misura di ore amministrative, rettifiche e giorni per rendere operativo un nuovo assunto','Interviste a titolare, amministrazione, un capo reparto e il consulente del lavoro'],
+     dare:['I due processi ridisegnati, con chi fa cosa e le scadenze del mese','Un tracciato standard per presenze e ferie','Lista di controllo per l\'inserimento: documenti, accessi, attrezzature, sicurezza, obiettivi','Piano a 90 giorni','Una modifica avviata, come il calendario ferie condiviso e una scadenza fissa per il consulente'],
+     mis:'Ore di amministrazione, rettifiche sulle buste paga, giorni per un nuovo assunto operativo.',
+     serve:'Tre mesi di presenze e ferie, anche anonimizzati, 2 ore con te o il responsabile, 1 con il consulente del lavoro.',
+     p:1500, pp:750, next:'Strumenti e formazione delle persone per 90 giorni: 500–800 € al mese.'}
+  ];
+
+  const eur = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+  const li = a => '<ul>' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+
+  document.getElementById('offers').innerHTML = offers.map(o => `
+    <article class="offer">
+      <div class="tag">${o.tag}</div>
+      <h3>${o.t}</h3>
+      <p>${o.chi}</p>
+      <h4>Il problema</h4><p>${o.prob}</p>
+      <h4>Cosa faccio in 2 settimane</h4>${li(o.fare)}
+      <h4>Cosa ti consegno</h4>${li(o.dare)}
+      <h4>Cosa misuriamo prima e dopo</h4><p>${o.mis}</p>
+      <h4>Cosa serve da te</h4><p>${o.serve}</p>
+      <div class="price"><b>${eur(o.p)}</b><span>prezzo fisso · pilota <strong style="color:#ff7a3d">${eur(o.pp)}</strong></span></div>
+      <p class="next">Dopo: ${o.next}</p>
+    </article>`).join('');
+
+  const max = Math.max(...offers.map(o => o.p));
+  document.getElementById('bars').innerHTML = offers.map(o => `
+    <div><span class="lbl">${o.t.split(',')[0]}</span><i style="width:${o.p / max * 78}%" data-v="${eur(o.p)}"></i></div>
+    <div><span></span><i class="p" style="width:${o.pp / max * 78}%" data-v="${eur(o.pp)}"></i></div>`).join('');
+
+  // strumento: incasso prima/dopo
+  const fat = document.getElementById('fat'), gg = document.getElementById('gg');
+  const scale = 90, base = [6, 60, 14];
+  const seg = a => a.map((d, i) => `<i class="s${i + 1}" style="width:${d / scale * 100}%">${d >= 8 ? d + ' gg' : ''}</i>`).join('');
+  document.getElementById('ticks').innerHTML = [0, 30, 60, 90].map(d => `<span style="left:${d / scale * 100}%">${d}</span>`).join('');
+
+  function draw() {
+    const g = +gg.value, f = +fat.value;
+    // i giorni guadagnati si tolgono prima dal ritardo, poi dal tempo consegna-fattura
+    const late = Math.max(0, base[2] - g), inv = Math.max(1, base[0] - Math.max(0, g - base[2]));
+    const after = [inv, base[1], late];
+    const days = base[0] + base[1] + base[2] - (after[0] + after[1] + after[2]);
+    document.getElementById('t0').innerHTML = seg(base);
+    document.getElementById('t1').innerHTML = seg(after);
+    document.getElementById('tot0').textContent = (base[0] + base[1] + base[2]) + " giorni dalla consegna all'incasso";
+    document.getElementById('tot1').textContent = (after[0] + after[1] + after[2]) + ' giorni';
+    document.getElementById('ggv').textContent = days;
+    document.getElementById('outd').textContent = days;
+    document.getElementById('out').textContent = eur(Math.round(f * days / 365));
+  }
+  gg.addEventListener('input', draw);
+  fat.addEventListener('change', draw);
+  draw();
+
+  // contatti
+  const mt = document.getElementById('mail-text');
+  mt.textContent = EMAIL; mt.href = 'mailto:' + EMAIL;
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const out = document.getElementById('esito');
+    out.style.display = 'block';
+    if (!v('nome') || !/^\S+@\S+\.\S+$/.test(v('email'))) {
+      out.textContent = 'Inserisci nome e un indirizzo email valido.';
+      return;
+    }
+    const subject = 'Check-up processi: ' + v('tema');
+    const body = `Nome: ${v('nome')}\nImpresa: ${v('azienda')}\nEmail: ${v('email')}\nAddetti: ${v('addetti')}\nProcesso: ${v('tema')}\n\n${v('msg')}`;
+    const href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    out.textContent = '';
+    const a = document.createElement('a');
+    a.href = href; a.textContent = 'Apri l\'email già compilata';
+    out.append(a, document.createTextNode(` oppure scrivi direttamente a ${EMAIL}.`));
+    try { location.href = href; } catch (_) {}
+  });
+}
+</script>
+</body>
+</html>
