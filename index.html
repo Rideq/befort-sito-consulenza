@@ -145,6 +145,23 @@ form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);
 
 footer{background:var(--bg);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* colore */
+.top{background:linear-gradient(180deg,#e3f0fc 0%,#f2f8fe 60%,#fff 100%)}
+.tint{background:#eaf4fd}
+.blue{background:linear-gradient(135deg,#1279dc,#0a3d8f);color:#fff}
+.blue .lead,.blue .small{color:#dbe8fb}
+.blue .contact>div a{color:#fff}
+.blue h2{color:#fff}
+.band.top+.band,.band+.band.tint,.band.tint+.band,.band+.band.blue,main+footer{border-top:0}
+.steps div::before{background:var(--acc)!important;border-color:var(--acc)!important}
+.steps div:last-child::before{box-shadow:0 0 0 5px #cfe4fa}
+.steps{border-top-color:var(--acc)}
+thead th{background:#eaf4fd;padding-left:12px}
+th:first-child,td:first-child{padding-left:12px}
+tr.pick td{background:#f3f8fe}
+.list li b{color:var(--acc-ink)}
+.facts b{color:var(--acc-ink)}
+.tint .inst{border-color:#cfe4fa}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track i{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -165,7 +182,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </header>
 
 <main id="top">
-<section class="band">
+<section class="band top">
   <div class="wrap hero">
     <div>
       <h1>Due settimane per sapere dove la tua impresa perde soldi e ore</h1>
@@ -279,7 +296,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<section class="band" id="pilota">
+<section class="band tint" id="pilota">
   <div class="wrap pilot">
     <div>
       <h2>Metà prezzo per i primi tre clienti</h2>
@@ -300,7 +317,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<section class="band sky" id="contatti">
+<section class="band blue" id="contatti">
   <div class="wrap contact">
     <div>
       <h2>Raccontaci in due righe dove si incaglia il lavoro</h2>
