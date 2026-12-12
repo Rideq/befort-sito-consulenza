@@ -11,9 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#eceef1);
-  --mute:light-dark(#55595f,#a3a8ae);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc-ink:light-dark(#c73c00,#ff7a3d);
-  --dark:light-dark(#111214,#0b0c0d);--on-dark:#eceef1}
+  --bg:light-dark(#f5f9fd,#0e1a26);--sky:light-dark(#ddeefb,#132a3e);--panel:light-dark(#fff,#172838);
+  --ink:light-dark(#0f2a44,#e6eef6);--mute:light-dark(#4b6075,#a7b8c9);--line:light-dark(#c9dcec,#2a4157);
+  --acc:light-dark(#1f7ae0,#4a9bf0);--acc-ink:light-dark(#1663b8,#7fbaf6);--s1:light-dark(#b7d7f4,#3c5f80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -28,7 +28,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute)}
 .small{font-size:14px;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--acc);color:#111;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
@@ -41,7 +41,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-in
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
 nav a{text-decoration:none;padding:10px 12px;border-radius:6px;white-space:nowrap;font-size:15px;color:var(--mute)}
 nav a:hover{color:var(--ink)}
-nav a.btn{color:#111;padding:0 16px;min-height:42px;margin-left:6px}
+nav a.btn{color:#fff;padding:0 16px;min-height:42px;margin-left:6px}
 @media(max-width:760px){nav a:not(.btn){display:none}}
 
 /* hero */
@@ -53,7 +53,7 @@ nav a.btn{color:#111;padding:0 16px;min-height:42px;margin-left:6px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 
 /* instrument */
-.inst{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px);box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(0,0,0,.35)}
+.inst{background:var(--panel);border-radius:14px;padding:clamp(18px,3vw,32px);box-shadow:0 1px 0 var(--line),0 24px 48px -28px rgba(15,42,68,.28)}
 .inst .read{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:22px}
 .inst .read b{font-size:clamp(40px,6vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--acc-ink)}
 .inst .read span{color:var(--mute)}
@@ -62,7 +62,7 @@ nav a.btn{color:#111;padding:0 16px;min-height:42px;margin-left:6px}
 .row>div:first-child strong{color:var(--ink);font-weight:600}
 .track{display:flex;height:34px;border-radius:5px;overflow:hidden;background:var(--bg)}
 .track i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;white-space:nowrap;overflow:hidden;transition:width .4s}
-.s1{background:#9aa0a7;color:#111}.s2{background:var(--ink);color:var(--panel)}.s3{background:var(--acc);color:#111}
+.s1{background:var(--s1);color:var(--ink)}.s2{background:var(--ink);color:var(--panel)}.s3{background:var(--acc);color:#fff}
 .ticks{position:relative;height:22px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:10px}
 .ticks span{position:absolute;top:4px;transform:translateX(-50%)}
 .ticks span::before{content:"";position:absolute;left:50%;top:-9px;height:6px;border-left:1px solid var(--line)}
@@ -78,22 +78,20 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
 textarea{min-height:120px;resize:vertical}
 
 /* offers */
-.dark{background:var(--dark);color:var(--on-dark)}
-.dark .lead,.dark .small{color:#a3a8ae}
+.sky{background:var(--sky)}
 .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
 @media(max-width:1000px){.offers{grid-template-columns:minmax(0,1fr)}}
-.offer{background:#1d1f22;border-radius:12px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column}
-.offer .tag{font-size:14px;color:#ff7a3d;margin-bottom:10px}
+.offer{background:var(--panel);box-shadow:0 1px 0 var(--line);border-radius:12px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column}
+.offer .tag{font-size:14px;color:var(--acc-ink);font-weight:600;margin-bottom:10px}
 .offer h3{font-size:24px}
 .offer h4{font-size:15px;margin:20px 0 6px;font-weight:600}
-.offer p,.offer li{color:#c4c8cd;font-size:15.5px}
+.offer p,.offer li{color:var(--mute);font-size:15.5px}
 .offer ul{margin:0;padding-left:18px}
 .offer li{margin:4px 0}
-.offer .price{margin-top:auto;padding-top:22px;border-top:1px solid #33363b;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
-.offer .price b{font-size:34px;font-weight:600;color:#fff}
-.offer .price span{color:#a3a8ae;font-size:14px}
-.offer .price s{color:#7d8288}
-.offer .next{font-size:14px;color:#a3a8ae;margin:10px 0 0}
+.offer .price{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.offer .price b{font-size:34px;font-weight:600}
+.offer .price span{color:var(--mute);font-size:14px;flex-basis:100%}
+.offer .next{font-size:14px;color:var(--mute);margin:10px 0 0}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:3px solid var(--ink)}
@@ -141,7 +139,7 @@ form{display:grid;gap:14px;background:var(--panel);padding:clamp(18px,3vw,30px);
 #esito{display:none;padding:14px;border-radius:6px;background:var(--bg);font-size:15px}
 #esito a{color:var(--acc-ink);font-weight:600}
 
-footer{background:var(--dark);color:#a3a8ae;font-size:14px}
+footer{background:var(--sky);color:var(--mute);border-top:1px solid var(--line);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track i{transition:none}}
 </style>
@@ -194,7 +192,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
       <div class="ticks" id="ticks"></div>
       <div class="key">
-        <em style="--c:#9aa0a7">Consegna → fattura</em>
+        <em style="--c:var(--s1)">Consegna → fattura</em>
         <em style="--c:var(--ink)">Termini di pagamento</em>
         <em style="--c:var(--acc)">Ritardo del cliente</em>
       </div>
@@ -220,7 +218,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<section class="band dark" id="offerte">
+<section class="band sky" id="offerte">
   <div class="wrap">
     <h2>Tre check-up, stesso schema</h2>
     <p class="lead">Due settimane, prezzo fisso, un risultato misurato in euro o in ore e una modifica già avviata alla consegna.</p>
@@ -298,7 +296,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<section class="band dark" id="contatti">
+<section class="band sky" id="contatti">
   <div class="wrap contact">
     <div>
       <h2>Raccontami in due righe dove si incaglia il lavoro</h2>
@@ -376,7 +374,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h4>Cosa ti consegno</h4>${li(o.dare)}
       <h4>Cosa misuriamo prima e dopo</h4><p>${o.mis}</p>
       <h4>Cosa serve da te</h4><p>${o.serve}</p>
-      <div class="price"><b>${eur(o.p)}</b><span>prezzo fisso · pilota <strong style="color:#ff7a3d">${eur(o.pp)}</strong></span></div>
+      <div class="price"><b>${eur(o.p)}</b><span>prezzo fisso · pilota <strong style="color:var(--acc-ink)">${eur(o.pp)}</strong></span></div>
       <p class="next">Dopo: ${o.next}</p>
     </article>`).join('');
 
